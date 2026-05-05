@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Master Your Destiny</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch">
+    <div class="notch-cam"></div>
+    <div class="notch-speaker"></div>
+    <div class="notch-cam"></div>
+  </div>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>●●●●  WiFi  🔋</span>
+  </div>
+
+  <div class="screen">
+    <div class="stars-bg"></div>
+
+    <!-- ROADMAP VIEW -->
+    <div class="view" id="rm-view">
+      <div class="rm-header fu">
+        <div class="rm-tag">August 2025</div>
+        <div class="rm-title">Master Your<br>Destiny</div>
+        <div class="rm-sub">Tap a date to explore the activity</div>
+      </div>
+
+      <div class="legend fu2">
+        <div class="lpill"><div class="ldot" style="background:#7c6fff"></div>Daily</div>
+        <div class="lpill"><div class="ldot" style="background:#ff6b9d"></div>Module</div>
+        <div class="lpill"><div class="ldot" style="background:#ffd166"></div>Bonus</div>
+        <div class="lpill"><div class="ldot" style="background:#06d6a0"></div>Coaching</div>
+        <div class="lpill"><div class="ldot" style="background:#74b9ff"></div>Q&A</div>
+        <div class="lpill"><div class="ldot" style="background:#ff8c69"></div>Orientation</div>
+      </div>
+
+      <div class="rm-canvas-wrap fu3">
+        <div class="rm-canvas" id="rmCanvas">
+          <svg class="rm-svg" viewBox="0 0 360 900" id="rmSvg">
+            <path class="r-road"
+              d="M 180 860
+                 C 180 820  90 800  90 750
+                 C  90 700 270 680 270 620
+                 C 270 560  90 540  90 480
+                 C  90 420 270 400 270 340
+                 C 270 280  90 260  90 200
+                 C  90 140 270 120 270  60"/>
+            <path class="r-dash"
+              d="M 180 860
+                 C 180 820  90 800  90 750
+                 C  90 700 270 680 270 620
+                 C 270 560  90 540  90 480
+                 C  90 420 270 400 270 340
+                 C 270 280  90 260  90 200
+                 C  90 140 270 120 270  60"/>
+          </svg>
+          <div id="milestones"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL VIEW -->
+    <div class="view hidden" id="dt-view">
+      <div class="stars-bg"></div>
+      <div class="dt-topbar">
+        <div class="back-btn" onclick="goBack()">←</div>
+        <div class="topbar-title" id="dtTopTitle"></div>
+      </div>
+      <div class="dt-hero fu" id="dtHero"></div>
+      <div id="dtBody"></div>
+      <div style="height:30px"></div>
+    </div>
+  </div>
+
+  <div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+
+<script>
+const MILESTONES = [
+  {
+    date:"Aug 14", day:"14", type:"orientation", color:"#ff8c69", icon:"🧭",
+    title:"Orientation Call", sub:"Program Kickoff",
+    activities:[
+      {icon:"🎯", title:"Welcome & Overview", desc:"Meet your coaches and understand the program structure for the next 4 weeks.", time:"9:00 – 10:00 AM"},
+      {icon:"📋", title:"Goal Setting Workshop", desc:"Define your personal goals for August. Write them down and commit.", time:"10:00 – 10:30 AM"},
+      {icon:"🤝", title:"Community Intro", desc:"Meet your cohort and build connections that will support your journey.", time:"10:30 – 11:00 AM"},
+    ],
+    info:[{icon:"📌", title:"Join Link", desc:"Zoom link shared via email 30 mins before the session."}]
+  },
+  {
+    date:"Aug 15", day:"15", type:"bonus", color:"#ffd166", icon:"⭐",
+    title:"Bonus-1", sub:"Daily Activity-1",
+    activities:[
+      {icon:"🌅", title:"Daily Activity-1", desc:"Morning mindset ritual — focus on clarity and intention.", time:"Morning"},
+      {icon:"🎁", title:"Mindset Mastery", desc:"Exclusive bonus module on mindset shifts. Uploaded to Tagmango Portal.", time:"Self-paced"},
+    ],
+    info:[{icon:"💡", title:"Access", desc:"Tagmango Portal → Bonus-1"}]
+  },
+  {
+    date:"Aug 16", day:"16", type:"module", color:"#ff6b9d", icon:"📚",
+    title:"Module-1", sub:"Daily Activity-2",
+    activities:[
+      {icon:"📖", title:"Module-1: Foundations", desc:"Core principles that set the stage for everything ahead.", time:"Self-paced"},
+      {icon:"🏃", title:"Daily Activity-2", desc:"20-minute energising movement routine.", time:"Any time"},
+    ],
+    info:[{icon:"💡", title:"Access", desc:"Tagmango Portal → Module-1"}]
+  },
+  {
+    date:"Aug 17", day:"17", type:"coaching", color:"#06d6a0", icon:"🎙️",
+    title:"Coaching Call-1", sub:"Daily Activity-3",
+    activities:[
+      {icon:"🎙️", title:"Coaching Call-1", desc:"Live group session. Bring your wins and challenges from Week 1.", time:"9:00 – 11:00 AM"},
+      {icon:"✍️", title:"Daily Activity-3", desc:"Reflection journaling — insights from Week 1, intentions for Week 2.", time:"Any time"},
+    ],
+    info:[{icon:"📞", title:"Coaching Calls", desc:"All 6 calls: Sunday 9AM–11AM via Zoom."}]
+  },
+  {
+    date:"Aug 18", day:"18", type:"daily", color:"#7c6fff", icon:"⚡",
+    title:"Daily Activity-4", sub:"Week 2 Begins",
+    activities:[
+      {icon:"⚡", title:"Daily Activity-4", desc:"10-minute breathwork to sharpen focus and clarity.", time:"Morning"},
+    ],
+    info:[]
+  },
+  {
+    date:"Aug 21", day:"21", type:"daily", color:"#7c6fff", icon:"🌱",
+    title:"Daily Activity-7", sub:"Mid-week",
+    activities:[
+      {icon:"🌱", title:"Daily Activity-7", desc:"Habit tracking review — assess what's sticking and what needs support.", time:"Any time"},
+    ],
+    info:[]
+  },
+  {
+    date:"Aug 22", day:"22", type:"bonus", color:"#ffd166", icon:"⭐",
+    title:"Bonus-2", sub:"Daily Activity-8",
+    activities:[
+      {icon:"🏃", title:"Daily Activity-8", desc:"Active recovery and gratitude practice.", time:"Any time"},
+      {icon:"🎁", title:"Productivity Hacks", desc:"Framework to accomplish more with less effort.", time:"Self-paced"},
+    ],
+    info:[{icon:"💡", title:"Access", desc:"Tagmango Portal → Bonus-2"}]
+  },
+  {
+    date:"Aug 23", day:"23", type:"module", color:"#ff6b9d", icon:"📚",
+    title:"Module-2", sub:"Daily Activity-9",
+    activities:[
+      {icon:"📖", title:"Module-2: Deep Dive", desc:"Advanced strategies for sustainable change.", time:"Self-paced"},
+      {icon:"🎨", title:"Daily Activity-9", desc:"Creative expression — draw, write, or build your vision.", time:"Any time"},
+    ],
+    info:[{icon:"💡", title:"Access", desc:"Tagmango Portal → Module-2"}]
+  },
+  {
+    date:"Aug 25", day:"25", type:"qa", color:"#74b9ff", icon:"❓",
+    title:"Q&A Session-1", sub:"Daily Activity-11",
+    activities:[
+      {icon:"❓", title:"Q&A Session-1", desc:"Open Q&A with the coaching team. Submit questions in advance.", time:"8:00 – 9:00 PM"},
+      {icon:"🧘", title:"Daily Activity-11", desc:"Guided visualisation to connect deeply with your goals.", time:"Any time"},
+    ],
+    info:[{icon:"📞", title:"Q&A Sessions", desc:"6 sessions total — Wednesday 8–9PM via Zoom."}]
+  },
+  {
+    date:"Aug 29", day:"29", type:"bonus", color:"#ffd166", icon:"⭐",
+    title:"Bonus-3", sub:"Daily Activity-15",
+    activities:[
+      {icon:"💪", title:"Daily Activity-15", desc:"Strength & endurance challenge — push beyond your comfort zone.", time:"Any time"},
+      {icon:"🎁", title:"Relationship Mastery", desc:"Frameworks for building high-quality relationships.", time:"Self-paced"},
+    ],
+    info:[{icon:"💡", title:"Access", desc:"Tagmango Portal → Bonus-3"}]
+  },
+  {
+    date:"Aug 30", day:"30", type:"module", color:"#ff6b9d", icon:"📚",
+    title:"Module-3", sub:"Daily Activity-16",
+    activities:[
+      {icon:"📖", title:"Module-3: Mastery", desc:"Consolidate your learnings and build your personal action plan.", time:"Self-paced"},
+      {icon:"🎉", title:"Daily Activity-16", desc:"Celebration ritual — honour how far you've come.", time:"Any time"},
+    ],
+    info:[{icon:"💡", title:"Access", desc:"Tagmango Portal → Module-3"}]
+  },
+];
+
+const POS = [
+  {x:180, y:860, side:'right'},
+  {x:90,  y:750, side:'left'},
+  {x:270, y:620, side:'right'},
+  {x:90,  y:480, side:'left'},
+  {x:270, y:340, side:'right'},
+  {x:90,  y:200, side:'left'},
+  {x:270, y:60,  side:'right'},
+  {x:180, y:140, side:'left'},
+  {x:90,  y:260, side:'left'},
+  {x:270, y:400, side:'right'},
+  {x:90,  y:540, side:'left'},
+];
+
+function renderRoadmap() {
+  const wrap = document.getElementById('milestones');
+  wrap.innerHTML = '';
+  const cw = 360, ch = 900;
+  MILESTONES.forEach((m, i) => {
+    const p = POS[i] || {x:180, y:450, side:'right'};
+    const el = document.createElement('div');
+    el.className = `ms ${p.side}`;
+    el.style.left = (p.x / cw * 100) + '%';
+    el.style.top  = (p.y / ch * 100) + '%';
+    el.innerHTML = `
+      <div class="ms-circle" style="background:linear-gradient(135deg,${m.color}dd,${m.color}88);border-color:${m.color}66;">
+        <span class="ms-day">${m.day}</span>
+        <span class="ms-mon">Aug</span>
+      </div>
+      <div class="ms-arm"></div>
+      <div class="ms-label" style="border-color:${m.color}44;">${m.title}</div>
+    `;
+    el.onclick = () => showDetail(m);
+    wrap.appendChild(el);
+  });
+}
+
+function showDetail(m) {
+  document.getElementById('rm-view').classList.add('hidden');
+  const dv = document.getElementById('dt-view');
+  dv.classList.remove('hidden');
+  dv.scrollTop = 0;
+
+  document.getElementById('dtTopTitle').textContent = m.title;
+
+  document.getElementById('dtHero').innerHTML = `
+    <span class="dt-icon">${m.icon}</span>
+    <div class="dt-badge">
+      <div class="dt-badge-dot" style="background:${m.color}"></div>
+      ${m.type.charAt(0).toUpperCase() + m.type.slice(1)}
+    </div>
+    <div class="dt-h2" style="color:${m.color}">${m.title}</div>
+    <div class="dt-date">📅 ${m.date}, 2025 &nbsp;·&nbsp; ${m.sub}</div>
+  `;
+
+  let html = '';
+  if (m.activities.length) {
+    html += `<div class="dt-section"><div class="dt-section-label">Today's Activities</div><div class="act-list">`;
+    m.activities.forEach((a, i) => {
+      html += `
+        <div class="act-card" style="border-color:${m.color}33;--accent:${m.color};">
+          <span class="act-icon">${a.icon}</span>
+          <div class="act-title">${a.title}</div>
+          <div class="act-desc">${a.desc}</div>
+          ${a.time ? `<div class="act-time" style="color:${m.color}">⏰ ${a.time}</div>` : ''}
+        </div>`;
+    });
+    html += `</div></div>`;
+  }
+  if (m.info.length) {
+    html += `<div class="dt-section"><div class="dt-section-label">Notes</div>`;
+    m.info.forEach(inf => {
+      html += `
+        <div class="info-card" style="border-color:${m.color}33;">
+          <div class="info-card-icon">${inf.icon}</div>
+          <div><h4>${inf.title}</h4><p>${inf.desc}</p></div>
+        </div>`;
+    });
+    html += `</div>`;
+  }
+  document.getElementById('dtBody').innerHTML = html;
+}
+
+function goBack() {
+  document.getElementById('dt-view').classList.add('hidden');
+  document.getElementById('rm-view').classList.remove('hidden');
+}
+
+renderRoadmap();
+</script>
+</body>
+</html>
